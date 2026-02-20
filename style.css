@@ -1,0 +1,157 @@
+/* ============================================
+   GLOBAL STYLES
+   ============================================ */
+
+body {
+  margin: 0;
+  height: 100vh; /* fill the whole screen */
+  display: flex;
+  justify-content: center; /* center left-right */
+  align-items: center;     /* center top-bottom */
+  background-image: url("heart-bg.jpg");
+  font-family: "Pixelify Sans", sans-serif;
+}
+
+
+/* ============================================
+   SCREEN 1: ENVELOPE
+   ============================================ */
+
+#envelope-container {
+  text-align: center;
+  cursor: pointer; /* show hand cursor on hover */
+}
+
+/* Pulse animation: shrink → grow → shrink, on repeat */
+@keyframes pulse {
+  0%   { transform: scale(1);   }
+  50%  { transform: scale(1.1); }
+  100% { transform: scale(1);   }
+}
+
+#envelope {
+  width: 500px;
+  animation: pulse 1.5s infinite; /* loop the pulse forever */
+  cursor: pointer;
+}
+
+
+/* ============================================
+   SCREEN 2: LETTER (hidden by default)
+   ============================================ */
+
+#letter-container {
+  display: none; /* hidden until envelope is clicked */
+  position: fixed;
+  inset: 0; /* shorthand for top/right/bottom/left all = 0 */
+  justify-content: center;
+  align-items: center;
+}
+
+/* The white window/frame of the letter */
+.letter-window {
+  width: 90vw;
+  max-width: 1000px;
+  aspect-ratio: 3 / 2;
+  padding: 20px 20px 0 20px;
+  padding-top: 180px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+
+  background-image: url("window.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: right;
+  border-radius: 12px;
+
+  /* Start slightly zoomed-in and invisible */
+  transform: scale(1.2);
+  opacity: 0;
+  transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+/* When JavaScript adds the "open" class → animate in */
+.letter-window.open {
+  transform: scale(1);
+  opacity: 1;
+}
+
+
+/* ============================================
+   TEXT INSIDE THE LETTER
+   ============================================ */
+
+h1 {
+  font-size: 30px;
+  margin: 0;
+}
+
+p {
+  font-size: 40px;
+}
+
+
+/* ============================================
+   CAT GIF
+   ============================================ */
+
+.cat {
+  width: 300px;
+  margin: 10px 0;
+  transition: width 0.4s ease; /* smooth resize when "final" class is added */
+}
+
+/* When JavaScript adds the "final" class → make the cat smaller */
+.letter-window.final .cat {
+  width: 180px;
+}
+
+
+/* ============================================
+   YES / NO BUTTONS
+   ============================================ */
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  position: relative;
+}
+
+.btn {
+  width: 200px;
+  cursor: pointer;
+  user-select: none; /* prevent text-selection on click */
+}
+
+.yes-btn {
+  position: relative;
+  z-index: 2; /* sit on top of No button */
+  transform-origin: center center;
+  transition: transform 0.3s ease;
+}
+
+.no-btn {
+  position: relative;
+  z-index: 1;
+  transition: transform 0.15s ease;
+}
+
+
+/* ============================================
+   FINAL TEXT (date details)
+   ============================================ */
+
+#final-text {
+  font-size: 22px;
+  line-height: 1.4;
+  text-align: center;
+  padding: 10px 20px;
+  background-color: rgba(255, 240, 240, 0.5);
+  border-radius: 12px;
+}
